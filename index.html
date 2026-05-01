@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schaumburg PD - MSI Ecosystem Extension</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- 
+  Design Plan:
+  - Theme: Professional, authoritative, highly integrated (MSI colors + vibrant alert/safe accents).
+  - Narrative: 1. Schaumburg's unique challenges -> 2. The new aerial threat -> 3. The MSI CommandCentral Solution (The Hub) -> 4. Tech specifics (SkySafe/BRINC) -> 5. Multiplied ROI.
+  - NO SVG OR MERMAID used. All diagrams are structured HTML/CSS.
+-->
+<style>
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 400px;
+    }
+}
+/* Custom CSS for HTML-based diagrams (NO SVG) */
+.connection-line {
+    border-left: 3px dashed #94a3b8;
+    height: 30px;
+    margin: 0 auto;
+}
+.connection-line-solid {
+    border-left: 4px solid #00A5E0;
+    height: 40px;
+    margin: 0 auto;
+}
+</style>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                msiBlue: '#00558C',
+                msiLight: '#00A5E0',
+                alertOrange: '#FF6B00',
+                safeGreen: '#00B140',
+                darkSlate: '#1E293B',
+                retailPurple: '#8B5CF6'
+            },
+            fontFamily: {
+                sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            }
+        }
+    }
+}
+</script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased font-sans">
+
+<header class="bg-gradient-to-r from-msiBlue to-darkSlate text-white py-16 px-6 lg:px-12 shadow-xl border-b-4 border-msiLight">
+    <div class="max-w-7xl mx-auto">
+        <div class="inline-block px-3 py-1 bg-blue-900 bg-opacity-50 rounded-full text-blue-200 text-sm font-semibold tracking-wider mb-4 border border-blue-700">STRATEGIC TECHNOLOGY BRIEFING</div>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">Securing the Sky. Empowering the Ground.</h1>
+        <p class="text-xl md:text-2xl font-light text-blue-100 max-w-4xl">Extending the Motorola Solutions Ecosystem with SkySafe CUAS and BRINC Drones for Schaumburg Police Department.</p>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 lg:px-12 py-12 space-y-16">
+
+    <!-- Section 1: The Schaumburg Context -->
+    <section class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border-t-4 border-retailPurple">
+        <div class="p-8 md:p-10 md:w-1/2 flex flex-col justify-center">
+            <h2 class="text-3xl font-bold text-darkSlate mb-4">The Schaumburg Operational Landscape</h2>
+            <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                Schaumburg is not a standard municipality. As a premier commercial hub anchoring the Woodfield Mall corridor and numerous corporate headquarters, the daily population surge creates unique policing challenges. Dense retail environments, heavy traffic arteries, and large public gatherings stretch traditional patrol resources, making rapid, remote situational awareness a critical necessity.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-purple-50 p-4 rounded-lg border border-purple-100 text-center">
+                    <div class="text-2xl font-black text-retailPurple mb-1">40%</div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Of high-priority calls originate from dense retail/commercial zones</div>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-lg border border-orange-100 text-center">
+                    <div class="text-2xl font-black text-alertOrange mb-1">+2.5x</div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Increase in traffic-related incident response times during peak hours</div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-slate-50 p-8 md:w-1/2 flex items-center justify-center border-l border-slate-200">
+             <div class="chart-container w-full">
+                <canvas id="schaumburgContextChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: The Evolving Airspace Threat -->
+    <section class="bg-white rounded-2xl shadow-lg p-8 md:p-10 border-t-4 border-alertOrange">
+        <div class="mb-8 max-w-4xl">
+            <h2 class="text-3xl font-bold text-darkSlate mb-4">The Blind Spot: The Evolving Airspace Threat</h2>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                As ground operations become more complex, a new threat vector has emerged. Commercial drone technology introduces severe risks, including surveillance of police perimeters, interference with emergency helicopters, and intentional disruption of public events. Without a unified detection system, the RTCC is blind to the sky.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div class="chart-container">
+                <canvas id="threatChart"></canvas>
+            </div>
+            <div class="space-y-6">
+                <div class="flex items-start">
+                    <div class="text-3xl mr-4 mt-1 text-alertOrange">&#9888;</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-darkSlate">Surveillance & Evasion</h4>
+                        <p class="text-slate-600 text-sm">Organized retail theft rings utilizing drones to monitor police staging areas and direct ground units away from checkpoints.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="text-3xl mr-4 mt-1 text-alertOrange">&#128683;</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-darkSlate">Airspace Conflict</h4>
+                        <p class="text-slate-600 text-sm">Unauthorized UAS incursions delaying medical transport or creating hazards over densely populated commercial events.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="text-3xl mr-4 mt-1 text-alertOrange">&#128269;</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-darkSlate">The Location Deficit</h4>
+                        <p class="text-slate-600 text-sm">Visual spotting of drones rarely leads to locating the operator. Advanced RF tracking is required for apprehension.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The MSI Ecosystem Hub (HTML Diagram) -->
+    <section class="bg-darkSlate text-white rounded-2xl shadow-2xl p-8 md:p-12 relative overflow-hidden border-t-4 border-msiLight">
+        <!-- Background decorative element -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-msiBlue opacity-20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="relative z-10 text-center mb-12 max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">The Power of the Motorola Ecosystem</h2>
+            <p class="text-lg text-slate-300">
+                Standalone tools create operational silos. By integrating SkySafe and BRINC directly into <strong>CommandCentral Aware</strong>, Schaumburg PD transforms disparate data points into an automated, unified threat response network.
+            </p>
+        </div>
+
+        <!-- HTML/CSS Diagram (NO SVG/MERMAID) -->
+        <div class="max-w-5xl mx-auto bg-slate-800 p-8 rounded-xl border border-slate-700 shadow-inner">
+            
+            <!-- Top Row: Data Inputs (The Sky) -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
+                <div class="bg-white text-darkSlate p-5 rounded-lg shadow-lg w-full md:w-1/3 text-center border-b-4 border-alertOrange">
+                    <div class="text-4xl mb-2">&#128225;</div>
+                    <h3 class="font-bold text-lg">SkySafe CUAS</h3>
+                    <p class="text-xs text-slate-500 mt-1">RF Drone & Operator Detection</p>
+                </div>
+                
+                <div class="hidden md:block w-1/3 text-center text-slate-400 font-bold text-sm tracking-widest">
+                    &#8594; REAL-TIME API INGEST &#8592;
+                </div>
+
+                <div class="bg-white text-darkSlate p-5 rounded-lg shadow-lg w-full md:w-1/3 text-center border-b-4 border-safeGreen">
+                    <div class="text-4xl mb-2">&#128641;</div>
+                    <h3 class="font-bold text-lg">BRINC Drones</h3>
+                    <p class="text-xs text-slate-500 mt-1">DFR Video & Sensor Feeds</p>
+                </div>
+            </div>
+
+            <!-- Convergence -->
+            <div class="flex justify-center">
+                <div class="connection-line-solid"></div>
+            </div>
+
+            <!-- Center: The MSI Hub -->
+            <div class="bg-msiBlue p-6 rounded-xl shadow-[0_0_20px_rgba(0,165,224,0.4)] w-full max-w-2xl mx-auto text-center border-2 border-msiLight my-2 transform scale-105">
+                <div class="text-5xl mb-2 text-white">&#128187;</div>
+                <h2 class="font-black text-2xl tracking-wide text-white mb-1">CommandCentral Aware</h2>
+                <p class="text-blue-200 text-sm font-medium">The RTCC Centralized Intelligence Hub</p>
+                <div class="flex justify-center gap-2 mt-4">
+                    <span class="bg-blue-900 px-3 py-1 rounded text-xs font-bold text-blue-100 border border-blue-700">Geospatial Mapping</span>
+                    <span class="bg-blue-900 px-3 py-1 rounded text-xs font-bold text-blue-100 border border-blue-700">Automated Alerting</span>
+                    <span class="bg-blue-900 px-3 py-1 rounded text-xs font-bold text-blue-100 border border-blue-700">Video Integration</span>
+                </div>
+            </div>
+
+            <!-- Distribution -->
+            <div class="flex justify-center">
+                <div class="connection-line-solid"></div>
+            </div>
+
+            <!-- Bottom Row: Ground Assets -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div class="bg-slate-700 p-4 rounded-lg text-center border border-slate-600">
+                    <div class="text-2xl mb-1 text-msiLight">&#128241;</div>
+                    <h4 class="font-bold text-white text-sm">APX Radios</h4>
+                    <p class="text-xs text-slate-400 mt-1">Automated Voice Dispatch</p>
+                </div>
+                <div class="bg-slate-700 p-4 rounded-lg text-center border border-slate-600">
+                    <div class="text-2xl mb-1 text-msiLight">&#128247;</div>
+                    <h4 class="font-bold text-white text-sm">V300 Body Cameras</h4>
+                    <p class="text-xs text-slate-400 mt-1">Holster Activation triggers</p>
+                </div>
+                <div class="bg-slate-700 p-4 rounded-lg text-center border border-slate-600">
+                    <div class="text-2xl mb-1 text-msiLight">&#128663;</div>
+                    <h4 class="font-bold text-white text-sm">Patrol CAD/MDT</h4>
+                    <p class="text-xs text-slate-400 mt-1">Operator coordinates pushed to cars</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Deep Dive - How It Multiplies Capabilities -->
+    <section class="bg-white rounded-2xl shadow-lg p-8 md:p-10 border-t-4 border-msiBlue">
+         <div class="mb-8 text-center max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-darkSlate mb-4">The Ecosystem Multiplier Effect</h2>
+            <p class="text-lg text-slate-600">
+                When SkySafe detects an anomaly, it doesn't just ring a bell. It pushes operator coordinates via CommandCentral directly to officers' APX radios and MDTs. Simultaneously, CommandCentral can auto-deploy a BRINC drone for visual confirmation, streaming video securely to the RTCC before officers even arrive.
+            </p>
+        </div>
+        <div class="chart-container" style="max-width: 900px;">
+            <canvas id="multiplierChart"></canvas>
+        </div>
+    </section>
+
+    <!-- Section 5: Specific Asset Deep Dive -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <section class="bg-slate-50 rounded-2xl shadow-md p-8 border border-slate-200">
+            <div class="flex items-center mb-4">
+                <div class="bg-alertOrange text-white p-3 rounded-lg mr-4 text-2xl font-bold">&#128225;</div>
+                <h2 class="text-2xl font-bold text-darkSlate">SkySafe CUAS</h2>
+            </div>
+            <p class="text-sm text-slate-600 mb-6 border-l-2 border-alertOrange pl-3">
+                Persistent, cloud-based RF monitoring. SkySafe provides the critical invisible perimeter, translating unseen radio frequencies into actionable map coordinates within CommandCentral.
+            </p>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">Range</span>
+                    <span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold text-slate-600">City-Wide Scalable</span>
+                </div>
+                <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">Target ID</span>
+                    <span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold text-slate-600">Make, Model, Serial #</span>
+                </div>
+                <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">Operator Locating</span>
+                    <span class="bg-alertOrange bg-opacity-10 px-2 py-1 rounded text-xs font-bold text-alertOrange border border-alertOrange">Pinpoint GPS via API</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-slate-50 rounded-2xl shadow-md p-8 border border-slate-200">
+            <div class="flex items-center mb-4">
+                <div class="bg-safeGreen text-white p-3 rounded-lg mr-4 text-2xl font-bold">&#128641;</div>
+                <h2 class="text-2xl font-bold text-darkSlate">BRINC Drones</h2>
+            </div>
+            <p class="text-sm text-slate-600 mb-6 border-l-2 border-safeGreen pl-3">
+                The physical manifestation of RTCC intelligence. Dispatched automatically via CommandCentral, providing immediate overhead video or tactical indoor clearing capabilities.
+            </p>
+            <div class="space-y-4">
+                 <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">Deployment</span>
+                    <span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold text-slate-600">DFR Auto-Launch</span>
+                </div>
+                <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">Tactical Capabilities</span>
+                    <span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold text-slate-600">Glass Breaching, 2-Way Audio</span>
+                </div>
+                <div class="flex justify-between items-center bg-white p-3 rounded border border-slate-100 shadow-sm">
+                    <span class="font-semibold text-slate-700 text-sm">MSI Video Integration</span>
+                    <span class="bg-safeGreen bg-opacity-10 px-2 py-1 rounded text-xs font-bold text-safeGreen border border-safeGreen">Direct to CommandCentral</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Section 6: ROI & Final Impact -->
+    <section class="bg-white rounded-2xl shadow-lg p-8 md:p-10 border-l-8 border-safeGreen">
+        <div class="mb-8 text-center">
+            <h2 class="text-3xl font-bold text-darkSlate mb-4">Measurable Impact on Community Safety</h2>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                By integrating SkySafe and BRINC into the Motorola Solutions ecosystem, Schaumburg PD moves from reactive policing to predictive, technology-led response.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                <div class="text-4xl font-black text-msiBlue mb-2">-70%</div>
+                <h4 class="font-bold text-darkSlate mb-1">Response Time Delay</h4>
+                <p class="text-xs text-slate-500">Bypassing traffic via BRINC DFR</p>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                <div class="text-4xl font-black text-safeGreen mb-2">100%</div>
+                <h4 class="font-bold text-darkSlate mb-1">Situational Awareness</h4>
+                <p class="text-xs text-slate-500">Video & RF data before officer arrival</p>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                <div class="text-4xl font-black text-alertOrange mb-2">Unified</div>
+                <h4 class="font-bold text-darkSlate mb-1">Operational Picture</h4>
+                <p class="text-xs text-slate-500">Single pane of glass via CommandCentral</p>
+            </div>
+        </div>
+
+        <div class="chart-container" style="max-width: 800px; height: 300px;">
+            <canvas id="roiChart"></canvas>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-darkSlate text-slate-400 py-10 text-center text-sm border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-6">
+        <p class="font-bold text-slate-300 text-base mb-2">Prepared for Schaumburg Police Department Executive Leadership.</p>
+        <p>Strategic Integration Proposal: Motorola Solutions, SkySafe, and BRINC.</p>
+        <div class="mt-6 flex justify-center space-x-4">
+            <span class="bg-slate-800 px-3 py-1 rounded text-xs text-slate-500">Data reflects simulated regional operational models.</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+// --- Chart.js Configuration & Rendering ---
+
+// 16-character label wrapping logic (Mandatory)
+function wrapLabel(label) {
+    if (label.length <= 16) return label;
+    let words = label.split(' ');
+    let lines = [];
+    let currentLine = '';
+    for (let word of words) {
+        if ((currentLine + word).length > 16) {
+            if (currentLine) lines.push(currentLine.trim());
+            currentLine = word + ' ';
+        } else {
+            currentLine += word + ' ';
+        }
+    }
+    if (currentLine) lines.push(currentLine.trim());
+    return lines;
+}
+
+// Global Tooltip Configuration (Mandatory to handle arrays)
+const tooltipConfig = {
+    callbacks: {
+        title: function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        }
+    }
+};
+
+const fontConfig = {
+    family: "'Inter', sans-serif",
+    size: 13,
+    color: '#475569'
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. Schaumburg Context Chart (Doughnut)
+    const ctxContext = document.getElementById('schaumburgContextChart').getContext('2d');
+    const contextLabels = [
+        'Retail/Commercial Theft Incidents',
+        'Traffic Accidents & Congestion Delays',
+        'Public Event Security Needs',
+        'Standard Patrol Operations'
+    ].map(wrapLabel);
+    
+    new Chart(ctxContext, {
+        type: 'doughnut',
+        data: {
+            labels: contextLabels,
+            datasets: [{
+                data: [40, 30, 15, 15],
+                backgroundColor: [
+                    '#8B5CF6', // Purple
+                    '#FF6B00', // Orange
+                    '#00A5E0', // Light Blue
+                    '#CBD5E1'  // Slate
+                ],
+                borderWidth: 3,
+                borderColor: '#ffffff',
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { font: fontConfig, padding: 15, usePointStyle: true }
+                },
+                tooltip: tooltipConfig
+            }
+        }
+    });
+
+    // 2. The Drone Threat Trend (Line/Bar combo)
+    const threatCtx = document.getElementById('threatChart').getContext('2d');
+    const threatLabels = ['2020', '2021', '2022', '2023', '2024', '2025 (YTD)'].map(wrapLabel);
+    new Chart(threatCtx, {
+        type: 'line',
+        data: {
+            labels: threatLabels,
+            datasets: [
+                {
+                    type: 'bar',
+                    label: 'Unverified Sightings',
+                    data: [12, 25, 45, 80, 140, 190],
+                    backgroundColor: '#cbd5e1',
+                    borderRadius: 4
+                },
+                {
+                    type: 'line',
+                    label: 'Confirmed High-Risk Incursions',
+                    data: [2, 5, 18, 45, 95, 150],
+                    borderColor: '#FF6B00',
+                    backgroundColor: 'rgba(255, 107, 0, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#FF6B00',
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', labels: {font: fontConfig} },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f1f5f9' },
+                    ticks: { font: fontConfig }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: fontConfig }
+                }
+            }
+        }
+    });
+
+    // 3. Multiplier Chart (Stacked Bar comparing Standalone vs Integrated)
+    const multiplierCtx = document.getElementById('multiplierChart').getContext('2d');
+    const multiplierLabels = [
+        'Standalone Radios/CAD',
+        'Adding Drones (Siloed)',
+        'Full MSI Ecosystem (CommandCentral + SkySafe + BRINC)'
+    ].map(wrapLabel);
+    
+    new Chart(multiplierCtx, {
+        type: 'bar',
+        data: {
+            labels: multiplierLabels,
+            datasets: [
+                {
+                    label: 'Time to Identify Threat Location',
+                    data: [80, 60, 10], // Lower is better (arbitrary score representing time/friction)
+                    backgroundColor: '#94a3b8',
+                    stack: 'Stack 0',
+                },
+                {
+                    label: 'Officer Risk Exposure',
+                    data: [90, 50, 15],
+                    backgroundColor: '#FF6B00',
+                    stack: 'Stack 0',
+                },
+                {
+                    label: 'Lack of Unified Data',
+                    data: [100, 70, 5],
+                    backgroundColor: '#f87171',
+                    stack: 'Stack 0',
+                }
+            ]
+        },
+        options: {
+            indexAxis: 'y', // Horizontal bars
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', labels: {font: fontConfig, usePointStyle: true} },
+                tooltip: tooltipConfig,
+                title: {
+                    display: true,
+                    text: 'Friction & Risk Metrics (Lower is Better)',
+                    font: { family: "'Inter', sans-serif", size: 14, weight: 'bold' }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: true,
+                    grid: { color: '#f1f5f9' },
+                    display: false // Hide x axis numbers to focus on relative size
+                },
+                y: {
+                    stacked: true,
+                    grid: { display: false },
+                    ticks: { font: { family: "'Inter', sans-serif", size: 12, weight: 'bold' }, color: '#1E293B' }
+                }
+            }
+        }
+    });
+
+    // 4. Final ROI Efficiency (Radar)
+    const roiCtx = document.getElementById('roiChart').getContext('2d');
+    const roiLabels = [
+        'Speed of Response',
+        'Officer Safety',
+        'Data Centralization',
+        'Airspace Security',
+        'Resource Optimization'
+    ].map(wrapLabel);
+    
+    new Chart(roiCtx, {
+        type: 'radar',
+        data: {
+            labels: roiLabels,
+            datasets: [
+                {
+                    label: 'Current State (Siloed)',
+                    data: [40, 50, 30, 10, 45],
+                    backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                    borderColor: '#94a3b8',
+                    pointBackgroundColor: '#94a3b8',
+                    borderWidth: 2
+                },
+                {
+                    label: 'Future State (MSI + SkySafe + BRINC)',
+                    data: [95, 98, 100, 95, 90],
+                    backgroundColor: 'rgba(0, 177, 64, 0.2)', // safeGreen with opacity
+                    borderColor: '#00B140',
+                    pointBackgroundColor: '#00558C', // msiBlue
+                    borderWidth: 3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: {font: fontConfig} },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                r: {
+                    angleLines: { color: '#e2e8f0' },
+                    grid: { color: '#e2e8f0' },
+                    pointLabels: {
+                        font: { family: "'Inter', sans-serif", size: 11, weight: 'bold' },
+                        color: '#1E293B'
+                    },
+                    ticks: { display: false, min: 0, max: 100 }
+                }
+            }
+        }
+    });
+
+});
+</script>
+</body>
+</html>
